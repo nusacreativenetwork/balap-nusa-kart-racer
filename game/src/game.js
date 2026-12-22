@@ -41,18 +41,18 @@ const STR = {
   en:{ lap:'LAP', pos:'POS', speed:'km/h', start:'PRESS ENTER OR TAP TO RACE', sub:'KART RACER OF THE ARCHIPELAGO',
     controls:'ARROWS / WASD drive · SHIFT drift · SPACE item · P pause',
     market:'PASAR MALAM · NIGHT MARKET', rice:'SAWAH · RICE TERRACES', beach:'PANTAI SENJA · SUNSET BEACH',
-    finalLap:'FINAL LAP!', go:'GO!', finish:'FINISH!', you:'YOU', results:'RACE RESULTS',
+    finalLap:'FINAL LAP!', lapDone:'LAP DONE', go:'GO!', finish:'FINISH!', you:'YOU', results:'RACE RESULTS',
     again:'PRESS R TO RACE AGAIN', paused:'PAUSED', resume:'P to resume · R restart',
     itemChili:'SAMBAL TURBO!', itemCoco:'COCONUT SHIELD!', itemBanana:'BANANA PEEL!', itemCannon:'COCONUT CANNON!',
-    drift:'DRIFT!', turbo:'TURBO!', spin:'SPUN OUT!', shieldHit:'SHIELD BLOCKED IT!', slip:'SLIPSTREAM!', rocket:'ROCKET START!', ready:'TURBO READY — RELEASE!', chips:'8 KARTS  ·  DRIFT TURBO  ·  ITEM BOXES  ·  3 ZONES', itemNames:{chili:'SAMBAL TURBO',coco:'COCO SHIELD',banana:'BANANA',cannon:'COCO CANNON'},
+    drift:'DRIFT!', turbo:'TURBO!', spin:'SPUN OUT!', shieldHit:'SHIELD BLOCKED IT!', slip:'SLIPSTREAM!', rocket:'ROCKET START!', ready:'TURBO READY — RELEASE!', itemHint:'GET A ? BOX', chips:'8 KARTS  ·  DRIFT TURBO  ·  ITEM BOXES  ·  3 ZONES', itemNames:{chili:'SAMBAL TURBO',coco:'COCO SHIELD',banana:'BANANA',cannon:'COCO CANNON'},
     tagline:'8 karts · 3 laps · one sunset loop through the islands' },
   id:{ lap:'PUTARAN', pos:'POSISI', speed:'km/jam', start:'TEKAN ENTER ATAU KETUK UNTUK BALAPAN', sub:'BALAP KART NUSANTARA',
     controls:'PANAH / WASD jalan · SHIFT drift · SPASI item · P jeda',
     market:'PASAR MALAM', rice:'SAWAH TERASERING', beach:'PANTAI SENJA',
-    finalLap:'PUTARAN TERAKHIR!', go:'JALAN!', finish:'FINIS!', you:'KAMU', results:'HASIL BALAPAN',
+    finalLap:'PUTARAN TERAKHIR!', lapDone:'PUTARAN SELESAI', go:'JALAN!', finish:'FINIS!', you:'KAMU', results:'HASIL BALAPAN',
     again:'TEKAN R UNTUK BALAPAN LAGI', paused:'JEDA', resume:'P lanjut · R ulang',
     itemChili:'TURBO SAMBAL!', itemCoco:'PERISAI KELAPA!', itemBanana:'KULIT PISANG!', itemCannon:'MERIAM KELAPA!',
-    drift:'DRIFT!', turbo:'TURBO!', spin:'KEPELINTIR!', shieldHit:'PERISAI MENAHANNYA!', slip:'SLIPSTREAM!', rocket:'START ROKET!', ready:'TURBO SIAP — LEPAS!', chips:'8 KART  ·  DRIFT TURBO  ·  KOTAK ITEM  ·  3 ZONA', itemNames:{chili:'TURBO SAMBAL',coco:'PERISAI KELAPA',banana:'PISANG',cannon:'MERIAM KELAPA'},
+    drift:'DRIFT!', turbo:'TURBO!', spin:'KEPELINTIR!', shieldHit:'PERISAI MENAHANNYA!', slip:'SLIPSTREAM!', rocket:'START ROKET!', ready:'TURBO SIAP — LEPAS!', itemHint:'AMBIL KOTAK ?', chips:'8 KART  ·  DRIFT TURBO  ·  KOTAK ITEM  ·  3 ZONA', itemNames:{chili:'TURBO SAMBAL',coco:'PERISAI KELAPA',banana:'PISANG',cannon:'MERIAM KELAPA'},
     tagline:'8 kart · 3 putaran · satu lingkaran senja keliling pulau' }
 };
 const S = k => STR[LANG][k] || k;
@@ -158,7 +158,7 @@ function makeRacers(){
   racers = [];
   player = { isPlayer:true, name:S('you'), kart:'#e63946', suit:'#ffffff', skin:'#c68642',
     z:0, x:0.35, speed:0, lap:1, progress:0, item:null, roulette:0, boost:0, shield:0,
-    spin:0, drift:0, driftCharge:0, steerVis:0, finished:false, finishTime:0, rank:8, offroad:false, slip:0, lastRank:8, rankFlash:0 };
+    spin:0, drift:0, driftCharge:0, driftReady:false, steerVis:0, finished:false, finishTime:0, rank:8, offroad:false, slip:0, lastRank:8, rankFlash:0, rankFlashT:0 };
   racers.push(player);
   RIVAL_DEFS.forEach((d,i)=>{
     const row = Math.floor(i/2), col = i%2;
@@ -287,7 +287,7 @@ function useItem(){
   else if (it==='coco'){ p.shield = 9; showMsg(S('itemCoco')); sfx.item(); }
   else if (it==='banana'){
     const seg = findSegment(wrapZ(p.z - SEG*3));
-    seg.bananas.push({x:p.x, owner:p}); showMsg(S('itemBanana')); sfx.item();
+    seg.bananas.push({x:p.x, owner:p, at:raceTime}); showMsg(S('itemBanana')); sfx.item();
   } else if (it==='cannon'){
     showMsg(S('itemCannon')); sfx.boost();
     let best=null, bestD=1e12;
@@ -300,7 +300,9 @@ function useItem(){
 function spinOut(r){
   if (r.isPlayer && r.shield > 0){ r.shield = 0; showMsg(S('shieldHit')); sfx.item(); return; }
   r.spin = 1.5; r.speed *= 0.25;
-  if (r.isPlayer){ showMsg(S('spin')); sfx.spin(); shake = 0.5; }
+  if (r.isPlayer){ // a spin-out kills any charged drift/slipstream — no free turbo after it
+    r.drift = 0; r.driftCharge = 0; r.driftReady = false; r.slip = 0;
+    showMsg(S('spin')); sfx.spin(); shake = 0.5; }
 }
 function updatePlayer(dt){
   const p = player, seg = findSegment(wrapZ(p.z));
@@ -316,13 +318,15 @@ function updatePlayer(dt){
     if (drifting){
       if (!p.drift) p.drift = steer;
       p.driftCharge = Math.min(2.2, p.driftCharge + dt);
+      if (!p.driftReady && p.driftCharge > 0.55){ // one clear cue the moment the turbo is banked
+        p.driftReady = true; showMsg(S('ready'), 0.9); beep(1180, .12, 'triangle', .18); }
       p.x += steer*dx*1.55;
       spawnSmoke(p); spawnSpark(p); if (Math.random()<0.6) spawnSpark(p);
     } else {
       if (p.drift){
         if (p.driftCharge > 0.55){ p.boost = Math.max(p.boost, 0.7 + p.driftCharge*0.8);
           showMsg(S('turbo')); sfx.boost(); }
-        p.drift = 0; p.driftCharge = 0;
+        p.drift = 0; p.driftCharge = 0; p.driftReady = false;
       }
       p.x += steer*dx;
     }
@@ -363,15 +367,22 @@ function updatePlayer(dt){
   advanceLap(p);
 }
 function advanceLap(r){
+  let crossedLap = 0;
   while (r.z >= trackLength){
-    r.z -= trackLength; r.lap++;
-    if (r.lap === TOTAL_LAPS && r.isPlayer && !r.finished){ showBanner(S('finalLap')); sfx.lap(); }
+    r.z -= trackLength; r.lap++; crossedLap = r.lap - 1;
     if (r.lap > TOTAL_LAPS && !r.finished){
       r.finished = true; r.finishTime = raceTime; finishedCount++;
       if (r.isPlayer) finishRace();
     }
   }
   r.progress = (Math.min(r.lap, TOTAL_LAPS+1)-1)*trackLength + r.z;
+  // celebrate every completed lap: confetti burst + banner with the live position
+  if (crossedLap && r.isPlayer && !r.finished && state === 'race'){
+    updateRanks();
+    const head = r.lap === TOTAL_LAPS ? S('finalLap') : `${S('lapDone')} ${crossedLap}/${TOTAL_LAPS}`;
+    showBanner(`${head} · ${S('pos')} ${r.rank}/8`, 2.4);
+    spawnConfetti(80); sfx.lap();
+  }
 }
 function checkPickups(p, startPos){
   if (p.item || p.roulette > 0) return;
@@ -438,7 +449,7 @@ function updateRanks(){
     return b.progress - a.progress;
   });
   sorted.forEach((r,i)=>{ if (r.isPlayer && state==='race' && r.rank !== i+1){
-      r.rankFlash = (i+1 < r.rank ? 1 : -1); } r.rank = i+1; });
+      r.rankFlash = (i+1 < r.rank ? 1 : -1); r.rankFlashT = 1.4; } r.rank = i+1; });
   return sorted;
 }
 function finishRace(){
@@ -458,7 +469,7 @@ function spawnSmoke(p){ particles.push({type:'smoke', x:W/2+(Math.random()-0.5)*
 function spawnDirt(p){ particles.push({type:'dirt', x:W/2+(Math.random()-0.5)*170, y:H-30, vx:(Math.random()-0.5)*220, vy:-90-Math.random()*120, life:0.55, r:3+Math.random()*5}); }
 function spawnFlame(p){ particles.push({type:'flame', x:W/2+(Math.random()-0.5)*90, y:H-52, vx:(Math.random()-0.5)*40, vy:160+Math.random()*120, life:0.3, r:12+Math.random()*18}); }
 function spawnSparkle(p){ for(let i=0;i<16;i++) particles.push({type:'spark', x:W/2+(Math.random()-0.5)*160, y:H-150-Math.random()*60, vx:(Math.random()-0.5)*160, vy:-40-Math.random()*120, life:0.8, r:3+Math.random()*4}); }
-function spawnConfetti(){ for(let i=0;i<160;i++) particles.push({type:'confetti', x:Math.random()*W, y:-20-Math.random()*220, vx:(Math.random()-0.5)*70, vy:90+Math.random()*150, life:3.4, r:4+Math.random()*6, rot:Math.random()*TAU, col:['#ff5964','#ffd23c','#2ec4b6','#ff9f1c','#9b5de5','#ffffff'][i%6]}); }
+function spawnConfetti(n=160){ for(let i=0;i<n;i++) particles.push({type:'confetti', x:Math.random()*W, y:-20-Math.random()*220, vx:(Math.random()-0.5)*70, vy:90+Math.random()*150, life:3.4, r:4+Math.random()*6, rot:Math.random()*TAU, col:['#ff5964','#ffd23c','#2ec4b6','#ff9f1c','#9b5de5','#ffffff'][i%6]}); }
 function updateParticles(dt){
   for (let i=particles.length-1;i>=0;i--){ const q=particles[i];
     q.life-=dt; q.x+=q.vx*dt; q.y+=q.vy*dt;
@@ -1010,9 +1021,11 @@ function drawHUD(t){
   } else if (p.item){
     const pulse = 1+Math.sin(t*6)*0.06;
     itemIcon(p.item, W-62, 58, 62*pulse);
-    text(S('itemNames')[p.item]||'', W-62, 88, 12.5, '#ffffff');
+    const itemName = S('itemNames')[p.item]||'';
+    text(itemName, W-62, 88, itemName.length>11?10.5:12.5, '#ffffff'); // long ID names still fit the slot
     text('SPACE', W-62, 102, 11, '#ffd23c');
-  } else text('?', W-62, 60, 44, 'rgba(255,255,255,0.35)');
+  } else { text('?', W-62, 52, 44, 'rgba(255,255,255,0.35)');
+    text(S('itemHint'), W-62, 92, 11, 'rgba(255,233,176,0.85)'); }
   drawMinimap();
   // speed, bottom-right
   const kmh = Math.round(p.speed/MAX_SPEED*148);
@@ -1030,6 +1043,14 @@ function drawHUD(t){
     const f = clamp(p.driftCharge/1.4,0,1);
     ctx.fillStyle = f>=1 ? '#ff5964' : f>0.4 ? '#ffb703' : '#2ec4b6';
     if (f>0){ rr(104,H-50,118*f,18,9); ctx.fill(); }
+  }
+  // slipstream charge, above the drift meter — visible while it builds, not only when it fires
+  if (p.slip > 0){
+    const sy = (p.drift || p.driftCharge > 0) ? H-118 : H-64;
+    panel(16,sy,220,48);
+    text(S('slip'), 32, sy+24, 15, '#aef3ff','left');
+    ctx.fillStyle='rgba(255,255,255,0.22)'; rr(140,sy+15,82,18,9); ctx.fill();
+    ctx.fillStyle='#7ce7ff'; rr(140,sy+15,82*clamp(p.slip/1.1,0,1),18,9); ctx.fill();
   }
   if (p.boost > 0 || p.speed > MAX_SPEED*0.93){
     ctx.strokeStyle=`rgba(255,255,255,${p.boost>0?0.35:0.18})`; ctx.lineWidth=3;
@@ -1075,6 +1096,7 @@ function drawTitle(t){
   text(S('chips'), W/2, 266, 19, '#7ce7ff');
   for (let i=0;i<40;i++){ ctx.fillStyle=i%2?'#14141c':'#ffffff';
     ctx.fillRect(i*32,0,32,13); ctx.fillRect(i*32,H-13,32,13); }
+  panel(W/2-370,H-94,740,78); // keeps the start prompt readable over the kart/road in the cover shot
   const blink = 0.65+Math.sin(t*5)*0.35;
   ctx.globalAlpha=blink;
   text(S('start'), W/2, H-64, 27, '#ffffff','center',900,'#5e1040',7);
@@ -1127,7 +1149,8 @@ function step(dt){
   if (bannerT>0) bannerT-=dt;
   if (msgT>0) msgT-=dt;
   if (shake>0) shake=Math.max(0,shake-dt*1.6);
-  if (player && player.rankFlash && Math.random()<dt*0.7) player.rankFlash=0;
+  if (player && player.rankFlashT > 0){ player.rankFlashT -= dt;
+    if (player.rankFlashT <= 0) player.rankFlash = 0; }
   musicStep(dt);
   if (engineGain){
     const on = (state==='race'||state==='countdown') && !muted;
