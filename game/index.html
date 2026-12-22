@@ -23,7 +23,8 @@
   #btnBrake{right:110px;bottom:18px;width:70px;height:70px;line-height:66px;font-size:13px;background:rgba(190,30,30,.5)}
   #btnDrift{right:14px;bottom:18px;width:70px;height:70px;line-height:66px;font-size:13px}
   #btnItem{right:110px;bottom:104px;width:64px;height:64px;line-height:60px;font-size:13px;background:rgba(230,160,0,.55)}
-  #topbar{position:absolute;top:8px;right:10px;z-index:6;display:flex;gap:6px}
+  /* sits left of the canvas item slot (top-right) so it never covers the held item */
+  #topbar{position:absolute;top:8px;right:132px;z-index:6;display:flex;gap:6px}
   .pill{border:2px solid rgba(255,255,255,.5);color:#fff;background:rgba(20,8,40,.5);border-radius:999px;
     padding:4px 12px;font-weight:800;font-size:13px;cursor:pointer}
   @media (hover:hover) and (pointer:fine){ .tbtn{display:none} }
