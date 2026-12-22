@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BALAP NUSA — Kart Racer of the Archipelago</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; background:#12081f; overflow:hidden;
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif; -webkit-user-select:none; user-select:none;
+    touch-action:none; }
+  #wrap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(120% 120% at 50% 0%, #2a1145 0%, #12081f 70%); }
+  #stage { position:relative; }
+  canvas { display:block; border-radius:10px; box-shadow:0 18px 60px rgba(0,0,0,.65), 0 0 0 3px rgba(255,183,71,.35); }
+  .tbtn { position:absolute; z-index:5; border:2px solid rgba(255,255,255,.55); color:#fff;
+    background:rgba(20,8,40,.45); border-radius:50%; font-weight:800; text-align:center;
+    backdrop-filter:blur(2px); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .tbtn:active { background:rgba(255,140,0,.65); }
+  #btnL{left:14px;bottom:18px;width:74px;height:74px;line-height:70px;font-size:30px}
+  #btnR{left:100px;bottom:18px;width:74px;height:74px;line-height:70px;font-size:30px}
+  #btnGas{right:14px;bottom:96px;width:84px;height:84px;line-height:80px;font-size:15px;background:rgba(0,150,60,.5)}
+  #btnBrake{right:110px;bottom:18px;width:70px;height:70px;line-height:66px;font-size:13px;background:rgba(190,30,30,.5)}
+  #btnDrift{right:14px;bottom:18px;width:70px;height:70px;line-height:66px;font-size:13px}
+  #btnItem{right:110px;bottom:104px;width:64px;height:64px;line-height:60px;font-size:13px;background:rgba(230,160,0,.55)}
+  #topbar{position:absolute;top:8px;right:10px;z-index:6;display:flex;gap:6px}
+  .pill{border:2px solid rgba(255,255,255,.5);color:#fff;background:rgba(20,8,40,.5);border-radius:999px;
+    padding:4px 12px;font-weight:800;font-size:13px;cursor:pointer}
+  @media (hover:hover) and (pointer:fine){ .tbtn{display:none} }
+  body.shot .tbtn, body.shot #topbar{display:none!important}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <canvas id="cv" width="1280" height="480"></canvas>
+  <div id="topbar">
+    <button class="pill" id="langBtn">EN | ID</button>
+    <button class="pill" id="sndBtn">&#128266;</button>
+  </div>
+  <div class="tbtn" id="btnL">&#9664;</div>
+  <div class="tbtn" id="btnR">&#9654;</div>
+  <div class="tbtn" id="btnGas">GAS</div>
+  <div class="tbtn" id="btnBrake">BRAKE</div>
+  <div class="tbtn" id="btnDrift">DRIFT</div>
+  <div class="tbtn" id="btnItem">ITEM</div>
+</div></div>
+<script src="src/game.js"></script>
+</body>
+</html>
