@@ -1,0 +1,85 @@
+# balap-nusa-kart-racer
+
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/nusacreativenetwork/balap-nusa-kart-racer/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/nusacreativenetwork/balap-nusa-kart-racer/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+# BALAP NUSA — Kart Racer of the Archipelago
+
+**8 karts on the grid · 3 laps · one sunset loop through Indonesia**
+
+![BALAP NUSA cover — the grid under the night-market lights](screenshots/1-cover.jpg)
+
+A complete pseudo-3D kart racer from Nusa Creative Network, drawn entirely in
+Canvas 2D with generated WebAudio — no assets, no libraries, no network.
+One loop, three worlds at golden hour:
+
+- **Pasar Malam** — a lantern-lit night market: striped food stalls, string
+  lights, billboards for sate and es teh, a ferris wheel over the rooftops.
+- **Sawah** — terraced rice fields: flooded paddies, scarecrows, palm shade,
+  fast downhill esses.
+- **Pantai Senja** — a sunset beach: sea sparkle, jukung sailboats, beach
+  umbrellas, a headland hairpin and the drop back into town.
+
+## Race
+
+- **8 karts, 3 laps, a finish you can cross first** — countdown lights on the
+  start gantry, lap counter, live position (POS 1/8), race timer, speedometer
+  and a results table with medals and times.
+- **Item boxes** in rows of five, with a roulette: **Sambal Turbo** (chili
+  boost with exhaust flames), **Coconut Shield** (blocks a spin, bumps rivals),
+  **Banana Peel** (drop it behind you), **Coconut Cannon** (spins the kart
+  ahead). Racers further back draw stronger items.
+- **Drift** through corners to charge a turbo — release for the boost, with
+  smoke, a charge meter and speed lines.
+- **7 AI rivals** (Sari, Bimo, Putri, Dimas, Ayu, Raka, Nadia) who take racing
+  lines, slow for curves, drop bananas, boost, spin out and rubber-band.
+- **Live minimap** with every kart, zone banners, confetti at the finish,
+  off-road rumble and dirt, collisions, pause and restart.
+- **English UI with an Indonesian toggle** (L key or the EN | ID button),
+  generated engine sound, pentatonic music and SFX (M to mute).
+- **Touch controls** on phones: steer, gas, brake, drift and item buttons.
+
+![Item boxes in the night market](screenshots/2-night-market.jpg)
+![Drift turbo on the sunset beach](screenshots/3-sunset-drift.jpg)
+![Results table](screenshots/4-finish.jpg)
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| Arrows / WASD | Drive and steer |
+| SHIFT (hold, with steer) | Drift — release for turbo |
+| SPACE | Use item |
+| P / Esc | Pause |
+| R | Restart |
+| M | Mute |
+| L | English / Bahasa Indonesia |
+
+## Run it
+
+```sh
+node serve.ts
+# then open http://localhost:8080
+```
+
+Or hand the entry in exactly as the grader does:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+## Layout
+
+```
+game/index.html        page shell + touch buttons
+game/src/game.js       the whole game (~1,200 lines: track, physics, AI, items, audio, rendering)
+screenshots/           1-cover, 2-night-market, 3-sunset-drift, 4-finish (1280×480, real renders)
+main.ts / vendor/      make.fun kit (dossier)
+serve.ts               local server: node serve.ts → http://localhost:8080
+shots.json             screenshot list (?shot=cover|race|beach|finish stages each frame)
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards</sub>
