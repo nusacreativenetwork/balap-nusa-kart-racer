@@ -30,14 +30,17 @@ One loop, three worlds at golden hour:
   boost with exhaust flames), **Coconut Shield** (blocks a spin, bumps rivals),
   **Banana Peel** (drop it behind you), **Coconut Cannon** (spins the kart
   ahead). Racers further back draw stronger items.
-- **Drift** through corners to charge a turbo — release for the boost, with
-  colored sparks (blue → gold → red), smoke, a charge meter and speed lines.
-- **Slipstream** behind a rival to charge a slingshot boost, and rev on the
-  last countdown light for a **rocket start**. Position changes flash ▲/▼,
-  the HUD tracks lap progress, item name and a speed bar.
+- **Drift** through corners to charge a turbo — a **TURBO READY** cue fires
+  the moment it is banked; release for the boost, with colored sparks
+  (blue → gold → red), smoke, a charge meter and speed lines.
+- **Slipstream** behind a rival to charge a slingshot boost (with its own
+  charge meter), and rev on the last countdown light for a **rocket start**.
+  Position changes flash ▲/▼, the HUD tracks lap progress, item name (or a
+  hint to grab a ? box) and a speed bar.
 - **7 AI rivals** (Sari, Bimo, Putri, Dimas, Ayu, Raka, Nadia) who take racing
   lines, slow for curves, drop bananas, boost, spin out and rubber-band.
-- **Live minimap** with every kart, zone banners, confetti at the finish,
+- **Live minimap** with every kart, zone banners, a confetti burst and a
+  position banner every time you complete a lap, confetti at the finish,
   off-road rumble and dirt, collisions, pause and restart.
 - **English UI with an Indonesian toggle** (L key or the EN | ID button),
   generated engine sound, pentatonic music and SFX (M to mute).
