@@ -163,7 +163,7 @@ function makeRacers(){
   RIVAL_DEFS.forEach((d,i)=>{
     const row = Math.floor(i/2), col = i%2;
     racers.push({ ...d, isPlayer:false, z: SEG*(6+row*4), x: col?0.42:-0.42,
-      speed:0, lap:1, progress:0, skill: 0.86 + i*0.018, lane: col?0.42:-0.42,
+      speed:0, lap:1, progress:0, skill: 0.915 + i*0.012, lane: col?0.42:-0.42,
       wobble: rnd()*TAU, spin:0, boost:0, finished:false, finishTime:0, rank:i+1, bananaTimer: 14+i*7 });
   });
   player.z = SEG*2; player.x = -0.35;
@@ -327,6 +327,9 @@ function updatePlayer(dt){
       p.x += steer*dx;
     }
     p.steerVis = lerp(p.steerVis, steer, Math.min(1, dt*10));
+    // hard corners scrub speed unless you drift them
+    if (!p.drift && Math.abs(seg.curve) > 2.6 && p.speed > MAX_SPEED*0.78)
+      p.speed -= MAX_SPEED*dt*0.16*(Math.abs(seg.curve)-2.6);
     p.x -= dx*speedPct*seg.curve*CENTRIFUGAL*(p.drift?0.45:1);
     if (p.boost > 0){ p.boost -= dt; p.speed += MAX_SPEED*dt*0.85; spawnFlame(p); }
     else if (input.gas) p.speed += MAX_SPEED*dt*(p.drift?0.30:0.46);
@@ -394,8 +397,8 @@ function updateRival(r, dt){
   if (r.spin > 0){ r.spin -= dt; r.speed = Math.max(0, r.speed - MAX_SPEED*dt*0.8); }
   else {
     const gap = (player.progress - r.progress)/SEG;      // + when rival is behind
-    let target = MAX_SPEED * r.skill * clamp(1 + gap*0.0016, 0.9, 1.07);
-    target *= 1 - Math.min(0.34, Math.abs(seg.curve)*0.055);
+    let target = MAX_SPEED * r.skill * clamp(1 + gap*0.0009, 0.965, 1.05);
+    target *= 1 - Math.min(0.26, Math.abs(seg.curve)*0.042);
     if (r.boost > 0){ r.boost -= dt; target = MAX_SPEED*1.18; }
     r.speed += clamp(target - r.speed, -MAX_SPEED*dt*0.7, MAX_SPEED*dt*0.34);
     r.wobble += dt*0.7;
