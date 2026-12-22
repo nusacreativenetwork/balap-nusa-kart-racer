@@ -31,7 +31,10 @@ One loop, three worlds at golden hour:
   **Banana Peel** (drop it behind you), **Coconut Cannon** (spins the kart
   ahead). Racers further back draw stronger items.
 - **Drift** through corners to charge a turbo — release for the boost, with
-  smoke, a charge meter and speed lines.
+  colored sparks (blue → gold → red), smoke, a charge meter and speed lines.
+- **Slipstream** behind a rival to charge a slingshot boost, and rev on the
+  last countdown light for a **rocket start**. Position changes flash ▲/▼,
+  the HUD tracks lap progress, item name and a speed bar.
 - **7 AI rivals** (Sari, Bimo, Putri, Dimas, Ayu, Raka, Nadia) who take racing
   lines, slow for curves, drop bananas, boost, spin out and rubber-band.
 - **Live minimap** with every kart, zone banners, confetti at the finish,
