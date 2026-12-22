@@ -14,8 +14,9 @@ A complete pseudo-3D kart racer from Nusa Creative Network, drawn entirely in
 Canvas 2D with generated WebAudio — no assets, no libraries, no network.
 One loop, three worlds at golden hour:
 
-- **Pasar Malam** — a lantern-lit night market: striped food stalls, string
-  lights, billboards for sate and es teh, a ferris wheel over the rooftops.
+- **Pasar Malam** — a lantern-lit night market: striped food stalls, festoon
+  string lights strung across the street, billboards for sate and es teh, a
+  ferris wheel and fireworks over the rooftops, headlight wash on the asphalt.
 - **Sawah** — terraced rice fields: flooded paddies, scarecrows, palm shade,
   fast downhill esses.
 - **Pantai Senja** — a sunset beach: sea sparkle, jukung sailboats, beach
@@ -23,9 +24,14 @@ One loop, three worlds at golden hour:
 
 ## Race
 
-- **8 karts, 3 laps, a finish you can cross first** — countdown lights on the
-  start gantry, lap counter, live position (POS 1/8), race timer, speedometer
-  and a results table with medals and times.
+- **8 karts on the grid, 3 laps, a finish you can cross first** — countdown
+  lights on the start gantry, lap counter (LAP 2/3) with progress bar, live
+  position (POS 1/8) with ▲/▼ flashes, race timer, best-lap readout,
+  speedometer, and a finish screen with a trophy, a top-3 podium with the
+  winning karts on it, and the full classification with medals and times.
+- **Live race commentary** (EN/ID) in a ticker under the clock: it names the
+  kart you just passed or that slipped past you, banana drops, spin-outs,
+  zone entries and the final lap.
 - **Item boxes** in rows of five, with a roulette: **Sambal Turbo** (chili
   boost with exhaust flames), **Coconut Shield** (blocks a spin, bumps rivals),
   **Banana Peel** (drop it behind you), **Coconut Cannon** (spins the kart
@@ -39,8 +45,10 @@ One loop, three worlds at golden hour:
   hint to grab a ? box) and a speed bar.
 - **7 AI rivals** (Sari, Bimo, Putri, Dimas, Ayu, Raka, Nadia) who take racing
   lines, slow for curves, drop bananas, boost, spin out and rubber-band.
-- **Live minimap** with every kart, zone banners, a confetti burst and a
-  position banner every time you complete a lap, confetti at the finish,
+- **Live track map** with every kart, the loop painted in its three zone
+  colours (market gold, rice green, beach coral) and a chequered
+  start/finish marker; zone banners, a confetti burst and a position banner
+  every time you complete a lap, confetti and fireworks at the finish,
   off-road rumble and dirt, collisions, pause and restart.
 - **English UI with an Indonesian toggle** (L key or the EN | ID button),
   generated engine sound, pentatonic music and SFX (M to mute).
