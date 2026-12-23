@@ -1,5 +1,5 @@
-// Local play-test server for BALAP NUSA (Node 22, standard library only).
-// Pasar Malam → Sawah → Pantai Senja: 8 karts, 3 laps, drift turbo cabai.
+// Local play-test server for BALAP NUSA GRAND CUP (Node 22, standard
+// library only). 20 circuits, 128 named corners, 16 drivers, 20-round cup.
 //
 //   node serve.ts            → http://localhost:8080
 //   node serve.ts --port 9000
@@ -48,5 +48,5 @@ const server = createServer((req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log('BALAP NUSA is on http://localhost:' + port);
+  console.log('BALAP NUSA GRAND CUP is on http://localhost:' + port);
 });
