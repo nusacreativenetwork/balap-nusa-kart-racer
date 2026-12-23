@@ -1,5 +1,9 @@
 # BALAP NUSA: Pasar Malam → Sawah → Pantai Senja — 8 Kart, 3 Lap, Drift Turbo Cabai, 4 Item, 7 Rival AI, Minimap + Lap Counter
 
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/nusacreativenetwork/balap-nusa-kart-racer/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/nusacreativenetwork/balap-nusa-kart-racer/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
 **One lap, three worlds.** A pseudo-3D kart racer where a single continuous
 road runs from a lantern-lit **Pasar Malam** (night market: warung stalls,
 neon SATE/KOPI signs, ferris wheel), through flooded **Sawah** rice terraces
