@@ -2,64 +2,92 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b1440">
 <title>BALAP NUSA — Kart Racer of the Archipelago</title>
+<meta name="description" content="A pseudo-3D kart racer through an Indonesian sunset: night market, rice terraces and beach. 8 karts, 3 laps, drift turbos, slipstream and archipelago items.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body {
-    width: 100%; height: 100%; overflow: hidden; background: #12081f;
+    width: 100%; height: 100%; overflow: hidden; background: #1b1440;
     font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    -webkit-user-select: none; user-select: none; touch-action: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none; overscroll-behavior: none;
   }
-  #wrap {
-    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(120% 120% at 50% 0%, #2a1145 0%, #12081f 70%);
+  #cv { display: block; position: fixed; inset: 0; }
+  /* Top-right utility buttons: language, mute, pause, fullscreen. */
+  #sysbar {
+    position: fixed; top: max(8px, env(safe-area-inset-top));
+    left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 5;
   }
-  #stage { position: relative; }
-  canvas {
-    display: block; border-radius: 10px;
-    box-shadow: 0 18px 60px rgba(0,0,0,.65), 0 0 0 3px rgba(255,183,71,.35);
+  #sysbar button {
+    appearance: none; border: 1.5px solid rgba(255, 210, 120, 0.55);
+    background: rgba(22, 13, 42, 0.62); color: #fff3cf;
+    font: 800 13px "Trebuchet MS", "Segoe UI", sans-serif;
+    min-width: 42px; height: 34px; padding: 0 10px; border-radius: 10px;
+    cursor: pointer; backdrop-filter: blur(3px);
   }
-  /* round touch pads, shown only where there is no fine pointer */
-  .pad {
-    position: absolute; z-index: 5; border: 2px solid rgba(255,255,255,.55);
-    color: #fff; background: rgba(20,8,40,.45); border-radius: 50%;
-    font-weight: 800; text-align: center; backdrop-filter: blur(2px);
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  #sysbar button:active { background: rgba(255, 170, 60, 0.45); }
+  /* Touch driving controls: big, translucent, kept to the screen edges so
+     they never cover the road. Shown on touch devices and small screens. */
+  #touch { display: none; }
+  @media (pointer: coarse), (max-width: 820px) {
+    #touch { display: block; }
   }
-  .pad:active { background: rgba(255,140,0,.65); }
-  #btnL     { left: 14px;  bottom: 18px; width: 74px; height: 74px; line-height: 70px; font-size: 30px; }
-  #btnR     { left: 100px; bottom: 18px; width: 74px; height: 74px; line-height: 70px; font-size: 30px; }
-  #btnGas   { right: 14px;  bottom: 96px;  width: 84px; height: 84px; line-height: 80px; font-size: 15px; background: rgba(0,150,60,.5); }
-  #btnBrake { right: 110px; bottom: 18px;  width: 70px; height: 70px; line-height: 66px; font-size: 13px; background: rgba(190,30,30,.5); }
-  #btnDrift { right: 14px;  bottom: 18px;  width: 70px; height: 70px; line-height: 66px; font-size: 13px; }
-  #btnItem  { right: 110px; bottom: 104px; width: 64px; height: 64px; line-height: 60px; font-size: 13px; background: rgba(230,160,0,.55); }
-  /* parked left of the canvas item slot so it never covers the held item */
-  #topbar { position: absolute; top: 8px; right: 132px; z-index: 6; display: flex; gap: 6px; }
-  .pill {
-    border: 2px solid rgba(255,255,255,.5); color: #fff; background: rgba(20,8,40,.5);
-    border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 13px; cursor: pointer;
+  .tbtn {
+    position: fixed; z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(255, 243, 207, 0.5);
+    background: rgba(22, 13, 42, 0.38); color: #fff3cf;
+    font: 900 15px "Trebuchet MS", "Segoe UI", sans-serif;
+    border-radius: 50%; cursor: pointer; backdrop-filter: blur(2px);
+    touch-action: none;
   }
-  @media (hover: hover) and (pointer: fine) { .pad { display: none; } }
-  body.shot .pad, body.shot #topbar { display: none !important; }
+  .tbtn:active { background: rgba(255, 170, 60, 0.5); }
+  #tLeft  { left: max(14px, env(safe-area-inset-left)); bottom: 96px; width: 72px; height: 72px; font-size: 26px; }
+  #tRight { left: calc(max(14px, env(safe-area-inset-left)) + 86px); bottom: 96px; width: 72px; height: 72px; font-size: 26px; }
+  #tDrift { left: calc(max(14px, env(safe-area-inset-left)) + 43px); bottom: 178px; width: 64px; height: 64px; font-size: 12px; }
+  #tGas   { right: max(14px, env(safe-area-inset-right)); bottom: 96px; width: 80px; height: 80px; background: rgba(14, 140, 90, 0.42); }
+  #tBrake { right: calc(max(14px, env(safe-area-inset-right)) + 92px); bottom: 96px; width: 68px; height: 68px; background: rgba(190, 50, 50, 0.42); }
+  #tItem  { right: calc(max(14px, env(safe-area-inset-right)) + 46px); bottom: 190px; width: 64px; height: 64px; background: rgba(200, 140, 20, 0.45); }
+  @media (orientation: portrait) {
+    #rotate {
+      display: flex; position: fixed; inset: auto 0 12px 0; z-index: 6;
+      justify-content: center; pointer-events: none;
+    }
+    #rotate span {
+      background: rgba(22, 13, 42, 0.78); color: #ffd23e;
+      font: 800 14px "Trebuchet MS", sans-serif;
+      padding: 8px 16px; border-radius: 999px;
+      border: 1.5px solid rgba(255, 210, 120, 0.6);
+    }
+  }
+  #rotate { display: none; }
 </style>
 </head>
 <body>
-<div id="wrap">
-  <div id="stage">
-    <canvas id="cv" width="1280" height="480"></canvas>
-    <div id="topbar">
-      <button class="pill" id="langBtn">EN | ID</button>
-      <button class="pill" id="sndBtn">&#128266;</button>
-    </div>
-    <div class="pad" id="btnL">&#9664;</div>
-    <div class="pad" id="btnR">&#9654;</div>
-    <div class="pad" id="btnGas">GAS</div>
-    <div class="pad" id="btnBrake">BRAKE</div>
-    <div class="pad" id="btnDrift">DRIFT</div>
-    <div class="pad" id="btnItem">ITEM</div>
-  </div>
+<canvas id="cv"></canvas>
+
+<div id="sysbar">
+  <button id="btnLang" type="button" aria-label="Language / Bahasa">EN/ID</button>
+  <button id="btnMute" type="button" aria-label="Mute">♪</button>
+  <button id="btnPause" type="button" aria-label="Pause">❚❚</button>
+  <button id="btnFull" type="button" aria-label="Fullscreen">⛶</button>
 </div>
+
+<div id="touch">
+  <button class="tbtn" id="tLeft" type="button" aria-label="Steer left">◀</button>
+  <button class="tbtn" id="tRight" type="button" aria-label="Steer right">▶</button>
+  <button class="tbtn" id="tDrift" type="button" aria-label="Drift">DRIFT</button>
+  <button class="tbtn" id="tBrake" type="button" aria-label="Brake">REM</button>
+  <button class="tbtn" id="tGas" type="button" aria-label="Accelerate">GAS</button>
+  <button class="tbtn" id="tItem" type="button" aria-label="Use item">ITEM</button>
+</div>
+
+<div id="rotate"><span>↻ Rotate your phone · Putar HP-mu — landscape is best</span></div>
+
 <script src="src/game.js"></script>
 </body>
 </html>
