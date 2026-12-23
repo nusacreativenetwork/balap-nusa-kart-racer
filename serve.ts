@@ -1,4 +1,5 @@
 // Local play-test server for BALAP NUSA (Node 22, standard library only).
+// Pasar Malam → Sawah → Pantai Senja: 8 karts, 3 laps, drift turbo cabai.
 //
 //   node serve.ts            → http://localhost:8080
 //   node serve.ts --port 9000

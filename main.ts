@@ -1,13 +1,15 @@
-// BALAP NUSA — Kart Racer of the Archipelago
+// BALAP NUSA: Pasar Malam → Sawah → Pantai Senja — 8 Kart, 3 Lap,
+// Drift Turbo Cabai, 4 Item, 7 Rival AI, Minimap + Lap Counter
 // ----------------------------------------------------------------------------
 // Entry program for the make.fun kart-racer bounty. It copies the static
 // game (game/index.html + game/src/game.js, a dependency-free pseudo-3D
-// Canvas kart racer: 8 karts on the grid, 3 laps through a night market,
-// flooded rice terraces and a sunset beach, 4 archipelago items, drift
-// turbos, slipstream, AI rivals, live minimap, EN/ID UI, touch controls and
-// procedural WebAudio) plus its four screenshots into the output directory,
-// then writes dossier.json with the vendored buildDossier so the handed-in
-// dossier matches exactly what the scorer recomputes.
+// Canvas kart racer: 8 karts on the grid, 3 laps through a lantern night
+// market, flooded rice terraces and a sunset beach, 4 archipelago items,
+// chili drift turbos, slipstream, 7 AI rivals, live minimap + lap counter,
+// EN/ID UI, touch controls and procedural WebAudio) plus its four
+// screenshots into the output directory, then writes dossier.json with the
+// vendored buildDossier so the handed-in dossier matches exactly what the
+// scorer recomputes.
 //
 //   node main.ts                          → writes to /output
 //   MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts

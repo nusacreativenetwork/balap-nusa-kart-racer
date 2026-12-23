@@ -1,112 +1,73 @@
-# balap-nusa-kart-racer
-[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/nusacreativenetwork/balap-nusa-kart-racer/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
-[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/nusacreativenetwork/balap-nusa-kart-racer/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+# BALAP NUSA: Pasar Malam → Sawah → Pantai Senja — 8 Kart, 3 Lap, Drift Turbo Cabai, 4 Item, 7 Rival AI, Minimap + Lap Counter
 
-# BALAP NUSA — Kart Racer of the Archipelago
+**One lap, three worlds.** A pseudo-3D kart racer where a single continuous
+road runs from a lantern-lit **Pasar Malam** (night market: warung stalls,
+neon SATE/KOPI signs, ferris wheel), through flooded **Sawah** rice terraces
+under a smoking volcano, and out along **Pantai Senja** (sunset beach: giant
+low sun, glittering sea, fishing boats, leaning palms) — palettes melting
+into each other segment by segment, never popping.
 
-![BALAP NUSA cover — the 8-kart grid under the night-market gantry at sunset](screenshots/1-cover.jpg)
+## The numbers, up front
 
-A complete pseudo-3D kart racer drawn entirely with Canvas 2D code — no
-libraries, no image or audio assets, no network. One sunset circuit loops
-through **3 acts** of the Indonesian archipelago, and **8 karts** fight over
-**3 laps** for the trophy.
-
-## The circuit: one lap, three sunsets
-
-1. **Pasar Malam (Night Market)** — lantern poles, striped warung food stalls
-   with goods on the counter, festoon light strings over the road, a turning
-   ferris wheel, fireworks, and lit rooftops under an indigo dusk.
-2. **Sawah (Rice Terraces)** — flooded paddies mirroring the sky, terrace
-   bands on the horizon, scarecrows in caping hats, palms, thatched huts and
-   S-curves that climb and drop.
-3. **Pantai Senja (Sunset Beach)** — a sparkling sea, jukung outrigger boats
-   bobbing offshore, beach umbrellas, tiki torches, wet-sand foam edges and a
-   headland hairpin that begs for a drift.
-
-Banner arches mark each act transition, the sky palette cross-fades as you
-race, and a volcano silhouette drifts by with parallax. Every object is
-procedural: lanterns sway, torch flames flicker, palm fronds wave, boats bob.
-
-## Racing systems
-
-- **8 karts on the grid** — you start P6 of 8 against 7 named AI rivals
-  (Sari, Bima, Dewi, Raka, Putri, Joko, Laras), each with their own colours,
-  skill, aggression and racing line. Gentle rubber-banding keeps the pack
-  honest; AI dodge karts and banana peels, take the inside of corners, and
-  use items with intent (boosts on straights, shields when threatened, peels
-  when chased, cannons when a target is in range).
-- **Countdown gantry + rocket start** — punch the throttle in the last beat
-  before GO for a launch boost; hold it from the first light and the engine
-  bogs down.
-- **Drift turbo** — hold drift while steering through a corner: sparks go
-  yellow → cyan → orange as the charge builds, a "TURBO READY" cue appears,
-  and releasing fires the boost.
-- **Slipstream** — sit in a rival's wake to fill the meter, then slingshot
-  past with a boost.
-- **4 archipelago items** from floating `?` boxes (with a roulette spin and
-  position-weighted odds — the back of the pack gets the good stuff):
-  - 🌶 **Sambal Turbo** — a fiery boost with exhaust flames and speed lines.
-  - 🥥 **Coconut Shield** (Perisai Kelapa) — a bubble that eats one hit.
-  - 🍌 **Banana Peel** (Kulit Pisang) — drop a spin-out trap behind you.
-  - 🎯 **Coconut Cannon** (Meriam Kelapa) — a homing coconut that spins the
-    kart ahead.
-- **Full race HUD** — LAP x/3 with a race-progress bar, race clock and best
-  lap, POS x/8 with green/red overtake flashes, speedometer, item slot with
-  icon + name, slipstream meter, drift cue, live **minimap** with every kart
-  as a coloured dot, act banners, and short race commentary ("What a move!
-  Up to P3!").
-- **Finish** — podium ceremony with trophy, confetti, and the full 8-racer
-  classification table with times. AI keep finishing behind the panel, so
-  the table fills in live.
-- **Bilingual UI** — English by default, one tap (or `L`) switches every
-  label, banner and commentary line to Bahasa Indonesia.
-- **Procedural WebAudio** — engine hum that follows your speed, a
-  pentatonic gamelan-flavoured music loop with a gong pulse, and SFX for
-  countdown, items, drift, hits, laps and the finish fanfare. Starts after
-  your first input; `M` or the ♪ button mutes.
-
-## Controls
-
-| Action | Keyboard | Touch |
-| --- | --- | --- |
-| Steer | ← → or A / D | ◀ ▶ buttons |
-| Accelerate / brake | ↑ ↓ or W / S | GAS / REM buttons |
-| Drift (hold in corners) | SHIFT or SPACE | DRIFT button |
-| Use item | E or ENTER | ITEM button |
-| Language EN/ID | L | EN/ID button |
-| Mute · Pause · Fullscreen | M · P | ♪ · ❚❚ · ⛶ buttons |
-
-The game is full-screen and landscape-first: the canvas resizes to any
-screen, touch buttons hug the edges so they never cover the road, and a
-rotate hint appears in portrait.
+- **8 karts on a staggered starting grid** — you start P8; the comeback is
+  the game. **7 named AI rivals** (Sinta of Bali, Bimo, Dewi, Raka, Putri,
+  Agus, Maya of Papua) each with their own skill, aggression, racing line,
+  peel-dodging and gentle rubber-banding. They pick up and fire items too.
+- **3 laps** with a huge **LAP x/3 counter**, live **POS x/8**, standings
+  strip, race timer, best lap, final-lap fanfare and wrong-way warning.
+- **Live minimap** plotting all 8 karts on the real track outline, with
+  zone markers for Pasar Malam / Sawah / Pantai Senja.
+- **4 archipelago items** from glowing `?` boxes (8 rows per lap, comeback-
+  weighted rolls): 🌶 **Sambal Turbo** chili boost, 🥥 **Perisai Kelapa**
+  coconut shield, 🍌 **Kulit Pisang** banana-peel drop, 💣 **Meriam Kelapa**
+  homing coconut cannon.
+- **Drift Turbo Cabai**: hold DRIFT through a corner to charge blue → gold
+  turbo, released as a fiery boost with tyre sparks and a charge meter.
+- **Slipstream** boosts behind rivals, off-road slowdown in mud and sand,
+  spin-outs from peels and coconuts, shield blocks, kart-to-kart bumps,
+  3-2-1-GO countdown with starting lights, and a **podium finish** with
+  confetti, full standings, total time and best lap.
+- **Procedural WebAudio** — engine that tracks your speed, drift, item
+  jingles, boost roar, countdown beeps, finish fanfare. Zero audio files.
+- **EN primary with one-tap ID toggle**, fullscreen, pause, mute, big touch
+  buttons on phones, full keyboard on desktop. Pick from 4 karts on the
+  cover grid before you race.
 
 ## How to play
 
-Press ENTER or tap to start. Time your throttle for the rocket start, hunt
-the `?` boxes, drift the sawah S-curves and the beach hairpin to charge
-turbos, draft rivals on the straights, and spend items where they hurt
-most. Three laps, eight karts, one sunset — finish on the podium.
+| Action | Keyboard | Touch |
+|---|---|---|
+| Steer | ← → or A / D | ◀ ▶ buttons |
+| Accelerate / brake | ↑ ↓ or W / S | GAS / REM |
+| Drift (charge turbo) | SHIFT or K + steer | DRIFT + steer |
+| Use item | SPACE / J / X | ITEM |
+| Pause · mute · language | P · M · L | ❚❚ · ♪ · EN/ID |
 
-## Running it
+Release a drift after the meter turns **gold** for the longest turbo.
+Sit in a rival's slipstream for a free boost. Leaders get defensive items,
+stragglers get spicy ones — nobody is ever out of the race.
+
+## Run it
 
 ```sh
-node serve.ts        # play locally at http://localhost:8080
-node main.ts         # build the make.fun entry (game/ + screenshots/ + dossier.json)
+node serve.ts            # http://localhost:8080 — play in any browser
+node main.ts             # build the make.fun dossier into /output
 ```
 
-Screenshot scenes render deterministically from the real game code:
-`?shot=cover`, `?shot=race`, `?shot=beach`, `?shot=finish`.
+No dependencies, no build step, no assets: the whole game is one canvas
+file (`game/src/game.js`, ~2,000 lines) drawing every lantern, terrace,
+palm, kart and coconut procedurally. Screenshot poses live at
+`?shot=cover|race|beach|finish` and render through the exact same
+simulation and renderer as live play.
 
-## Tech notes
+## Structure
 
-- `game/index.html` + `game/src/game.js` — the whole game (~2,500 lines):
-  segment-projection pseudo-3D road with hills and curvature, procedural
-  sprites for every roadside object and kart, particle sparks/smoke/confetti,
-  fireworks, and the systems above. No dependencies, works offline.
-- `main.ts` copies `game/` and `screenshots/` to `MAKEFUN_OUTPUT_DIR`
-  (default `/output`) and writes `dossier.json` via the vendored
-  `vendor/makefun-game.ts` `buildDossier`.
-- Verified headlessly: syntax check, a full simulated race (all 7 AI finish
-  3 laps, no NaNs), dossier build, and the four screenshots rendered by
-  running the actual game code on a headless canvas.
+```
+game/index.html        shell: canvas, touch buttons, EN/ID · mute · pause · fullscreen
+game/src/game.js       track, physics, AI, items, drift, audio, HUD, minimap, podium
+screenshots/           cover grid · night market · sunset drift · podium finish
+main.ts / serve.ts     dossier builder / local play-test server
+vendor/makefun-game.ts vendored dossier builder (unmodified)
+```
+
+*BALAP NUSA — from the night market to the sunset, flat out.*
